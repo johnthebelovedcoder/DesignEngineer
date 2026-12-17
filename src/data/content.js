@@ -14,6 +14,7 @@ export const projects = [
         image: "assets/bioassetpro-hero.png",
         link: null,
         liveLink: null,
+        access: "Licensed privately to cooperatives and farms — no public demo.",
         deviceType: "browser",
         metadata: {
             client: "BioAssetPro",
@@ -81,7 +82,8 @@ export const projects = [
         tags: ["Next.js", "NestJS", "Turborepo", "PostgreSQL"],
         image: "assets/cityrider-hero.png",
         link: null,
-        liveLink: null,
+        liveLink: "https://cityriders-demo.onrender.com",
+        liveNote: "Hosted on a free tier — the first load can take up to a minute to wake the server.",
         deviceType: "browser",
         metadata: {
             client: "CityRider Logistics",

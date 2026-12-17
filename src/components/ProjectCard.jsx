@@ -46,6 +46,11 @@ export const ProjectCard = ({ project, index = 0 }) => {
                                     Live
                                 </span>
                             )}
+                            {!project.liveLink && project.access && (
+                                <span className="text-[9px] font-bold uppercase tracking-widest text-gray-400 border border-gray-200 dark:border-gray-700 px-2 py-0.5 rounded-full">
+                                    Private product
+                                </span>
+                            )}
                         </div>
 
                         <h3 className="text-2xl md:text-4xl font-bold leading-tight tracking-tight text-black dark:text-white">

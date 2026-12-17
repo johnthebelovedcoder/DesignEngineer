@@ -1,6 +1,8 @@
 import React from 'react';
 
 export const TimelineItem = ({ role, company, period, location, type, summary, bullets, impact, isLast }) => {
+    const isPermanent = type === 'Full-time';
+
     return (
         <div className="relative pl-8 pb-12 last:pb-0">
             {!isLast && (
@@ -9,20 +11,25 @@ export const TimelineItem = ({ role, company, period, location, type, summary, b
             <div className="absolute left-0 top-[6px] w-[7px] h-[7px] bg-black dark:bg-white rounded-full"></div>
 
             <div>
-                <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="text-xs font-bold uppercase tracking-widest text-gray-400">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mb-1.5">
+                    <span className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400">
                         {period}
                     </span>
-                    {location && (
-                        <>
-                            <span className="text-gray-300 dark:text-gray-700">|</span>
-                            <span className="text-xs text-gray-400">{location}</span>
-                        </>
-                    )}
                     {type && (
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 rounded-full px-2 py-0.5">
+                        <span
+                            className={`text-[10px] font-bold uppercase tracking-wider rounded-full px-2 py-0.5 ${isPermanent
+                                ? 'bg-black text-white dark:bg-white dark:text-black'
+                                : 'text-gray-500 dark:text-gray-400 border border-gray-300 dark:border-gray-600'
+                                }`}
+                        >
                             {type}
                         </span>
+                    )}
+                    {location && (
+                        <>
+                            <span className="text-gray-300 dark:text-gray-700" aria-hidden="true">|</span>
+                            <span className="text-xs text-gray-500 dark:text-gray-400">{location}</span>
+                        </>
                     )}
                 </div>
                 <h3 className="text-xl font-bold mb-1 dark:text-white">{role}</h3>

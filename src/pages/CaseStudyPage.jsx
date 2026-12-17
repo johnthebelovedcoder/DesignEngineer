@@ -87,7 +87,8 @@ const CaseStudyPage = () => {
                                     {project.description}
                                 </p>
                             </div>
-                            <div className="flex flex-wrap gap-4 lg:justify-end">
+                            <div className="flex flex-col items-start gap-3 lg:items-end">
+                              <div className="flex flex-wrap gap-4 lg:justify-end">
                                 {project.liveLink && (
                                     <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
                                         <Button className="px-8 py-4 bg-black dark:bg-white dark:text-black uppercase font-bold tracking-widest text-xs">
@@ -103,6 +104,17 @@ const CaseStudyPage = () => {
                                             <Github className="ml-2 w-4 h-4" />
                                         </Button>
                                     </a>
+                                )}
+                              </div>
+                                {project.liveNote && (
+                                    <p className="text-xs text-gray-400 max-w-xs lg:text-right">
+                                        {project.liveNote}
+                                    </p>
+                                )}
+                                {!project.liveLink && project.access && (
+                                    <p className="text-xs uppercase tracking-[0.18em] text-gray-400 max-w-xs lg:text-right">
+                                        {project.access}
+                                    </p>
                                 )}
                             </div>
                         </div>
