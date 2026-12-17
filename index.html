@@ -2,44 +2,66 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAFAFA" />
+
+    <link rel="icon" type="image/svg+xml" href="/DesignEngineer/favicon.svg" />
+    <link rel="apple-touch-icon" href="/DesignEngineer/favicon.svg" />
+    <link rel="canonical" href="https://johnthebelovedcoder.github.io/DesignEngineer/" />
+
     <title>Timilehin Oripeloye | Design Engineer (Web & Mobile)</title>
     <meta
       name="description"
-      content="Design Engineer and Product Designer who builds high-performance web and mobile products with React, Next.js, React Native, and TypeScript. Focused on UX, design systems, accessibility, and frontend performance."
-    />
-    <meta
-      name="keywords"
-      content="Design Engineer, Product Designer, Frontend Engineer, React, Next.js, React Native, TypeScript, UI UX, Design Systems, Accessibility, Web Performance"
+      content="Design Engineer building high-fidelity web and mobile products with React, Next.js, Flutter and TypeScript. Design systems, interaction design and frontend performance — from Figma to production."
     />
     <meta name="author" content="Timilehin Oripeloye" />
-    <meta property="og:title" content="Timilehin Oripeloye | Design Engineer (Web & Mobile)" />
+
+    <!-- Typography: loaded explicitly so the site renders the same everywhere -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Timilehin Oripeloye" />
+    <meta property="og:title" content="Timilehin Oripeloye — Design Engineer (Web & Mobile)" />
     <meta
       property="og:description"
-      content="Portfolio of Timilehin Oripeloye, a design engineer building product experiences for web and mobile."
+      content="I design product experiences and ship them to production. Design systems, interaction design and frontend performance across web and mobile."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://timilehinoripeloye.com" />
+    <meta property="og:url" content="https://johnthebelovedcoder.github.io/DesignEngineer/" />
+    <meta property="og:image" content="https://johnthebelovedcoder.github.io/DesignEngineer/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Timilehin Oripeloye — Design Engineer" />
+
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Timilehin Oripeloye | Design Engineer (Web & Mobile)" />
+    <meta name="twitter:title" content="Timilehin Oripeloye — Design Engineer (Web & Mobile)" />
     <meta
       name="twitter:description"
-      content="Design + frontend engineering across web and mobile using React, Next.js, React Native, and TypeScript."
+      content="Design + frontend engineering across web and mobile: React, Next.js, Flutter, TypeScript, design systems."
     />
+    <meta name="twitter:image" content="https://johnthebelovedcoder.github.io/DesignEngineer/og-image.png" />
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Timilehin Oripeloye",
         "jobTitle": "Design Engineer",
-        "url": "https://timilehinoripeloye.com",
+        "url": "https://johnthebelovedcoder.github.io/DesignEngineer/",
         "email": "timilehinoripeloye@gmail.com",
-        "telephone": "+234 905 538 0387",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Lagos",
           "addressCountry": "NG"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Lagos"
         },
         "sameAs": [
           "https://www.linkedin.com/in/oripeloye-timilehin-6a2835156/",
@@ -51,12 +73,27 @@
           "Frontend Engineering",
           "React",
           "Next.js",
-          "React Native",
+          "Flutter",
           "TypeScript",
           "Accessibility",
           "Web Performance"
         ]
       }
+    </script>
+
+    <!--
+      GitHub Pages serves no server-side rewrites, so a deep link such as
+      /DesignEngineer/project/ariya first hits 404.html, which encodes the path
+      into a query string. This restores it before React Router mounts.
+    -->
+    <script>
+      (function () {
+        var redirect = new URLSearchParams(window.location.search).get('p');
+        // Only accept a same-origin, same-base path, never an absolute URL.
+        if (redirect && redirect.indexOf('/DesignEngineer/') === 0) {
+          window.history.replaceState(null, '', redirect + window.location.hash);
+        }
+      })();
     </script>
   </head>
   <body>

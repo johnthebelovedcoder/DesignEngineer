@@ -19,6 +19,11 @@ export const TimelineItem = ({ role, company, period, location, type, summary, b
                             <span className="text-xs text-gray-400">{location}</span>
                         </>
                     )}
+                    {type && (
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-gray-700 rounded-full px-2 py-0.5">
+                            {type}
+                        </span>
+                    )}
                 </div>
                 <h3 className="text-xl font-bold mb-1 dark:text-white">{role}</h3>
                 <p className="text-sm font-semibold text-accent mb-3">{company}</p>

@@ -1,12 +1,11 @@
-import { createContext, useContext, useEffect, useState } from 'react';
-
-const DarkModeContext = createContext();
+import { useEffect, useState } from 'react';
+import { DarkModeContext } from './darkModeContextValue';
 
 export const DarkModeProvider = ({ children }) => {
+    // Light is the default presentation. Dark is opt-in and remembered per visitor.
     const [dark, setDark] = useState(() => {
         const stored = localStorage.getItem('darkMode');
-        if (stored !== null) return stored === 'true';
-        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+        return stored === 'true';
     });
 
     useEffect(() => {
@@ -14,7 +13,7 @@ export const DarkModeProvider = ({ children }) => {
         localStorage.setItem('darkMode', dark);
     }, [dark]);
 
-    const toggle = () => setDark(prev => !prev);
+    const toggle = () => setDark((prev) => !prev);
 
     return (
         <DarkModeContext.Provider value={{ dark, toggle }}>
@@ -22,5 +21,3 @@ export const DarkModeProvider = ({ children }) => {
         </DarkModeContext.Provider>
     );
 };
-
-export const useDarkMode = () => useContext(DarkModeContext);

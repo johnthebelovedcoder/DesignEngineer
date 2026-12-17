@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useLayoutEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Container, Section } from '../components/Layout';
 import { Button } from '../components/Button';
@@ -6,26 +6,46 @@ import { Navbar } from '../components/Navbar';
 import { projects } from '../data/content';
 import Footer from '../sections/Footer';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ChevronRight, Layout as LayoutIcon, Target, Zap, Briefcase, Rocket, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ChevronRight, Layout as LayoutIcon, Target, Zap, Briefcase, Github, ExternalLink } from 'lucide-react';
+
+const BASE = import.meta.env.BASE_URL;
 
 const CaseStudyPage = () => {
     const { id } = useParams();
-    const project = projects.find(p => p.id === parseInt(id));
+    const index = projects.findIndex(p => p.slug === id || String(p.id) === String(id));
+    const project = index === -1 ? null : projects[index];
 
-    useEffect(() => {
+    // Land at the top of every case study, regardless of where the previous
+    // page was scrolled to. Runs before paint so there is no visible jump.
+    useLayoutEffect(() => {
+        if ('scrollRestoration' in window.history) {
+            window.history.scrollRestoration = 'manual';
+        }
         window.scrollTo(0, 0);
     }, [id]);
 
-    if (!project) return <div className="min-h-screen flex items-center justify-center dark:bg-[#0A0A0A] dark:text-white">Project not found</div>;
+    if (!project) {
+        return (
+            <div className="min-h-screen flex flex-col items-center justify-center gap-6 bg-white dark:bg-[#0A0A0A] dark:text-white">
+                <p className="text-lg">That case study doesn’t exist.</p>
+                <Link to="/" className="text-accent font-semibold underline underline-offset-4">Back to the work</Link>
+            </div>
+        );
+    }
 
     const { metadata, caseStudy } = project;
+    const nextProject = projects[(index + 1) % projects.length];
+    const hasNext = projects.length > 1;
+    // Phone screenshots are portrait; show them smaller and more per row so the
+    // gallery does not become a column of very tall images.
+    const isMobileProduct = project.deviceType === 'mobile';
 
     return (
-        <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.5 }}
+        <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
             className="min-h-screen bg-white dark:bg-[#0A0A0A] dark:text-white"
         >
             <Navbar />
@@ -36,14 +56,14 @@ const CaseStudyPage = () => {
                     <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-accent blur-[120px]" />
                     <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-500 blur-[100px]" />
                 </div>
-                
+
                 <Container className="relative z-10">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                     >
-                        <div className="flex items-center gap-4 mb-8">
+                        <div className="flex items-center gap-4 mb-8 flex-wrap">
                             <Link to="/" className="flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-accent transition-colors uppercase tracking-widest">
                                 <ArrowLeft size={16} />
                                 Back to work
@@ -51,7 +71,7 @@ const CaseStudyPage = () => {
                             <span className="w-12 h-[1px] bg-gray-300 dark:bg-gray-700" />
                             <div className="flex flex-wrap gap-2">
                                 {project.tags.map(tag => (
-                                    <span key={tag} className="text-[10px] font-black uppercase tracking-[0.2em] text-accent border border-accent/30 px-3 py-1 rounded-full">
+                                    <span key={tag} className="text-[10px] font-bold uppercase tracking-[0.2em] text-accent border border-accent/30 px-3 py-1 rounded-full">
                                         {tag}
                                     </span>
                                 ))}
@@ -60,82 +80,89 @@ const CaseStudyPage = () => {
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end mb-16">
                             <div>
-                                <h1 className="text-5xl md:text-7xl font-black mb-8 leading-[0.95] tracking-tighter dark:text-white uppercase italic">
-                                    {project.title.split(' ').map((word, i) => (
-                                        <span key={i} className={i % 2 === 1 ? "text-accent block" : "block"}>{word}</span>
-                                    ))}
+                                <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-[1.05] tracking-tight dark:text-white">
+                                    {project.title}
                                 </h1>
                                 <p className="text-xl text-gray-600 dark:text-gray-400 max-w-xl leading-relaxed">
                                     {project.description}
                                 </p>
                             </div>
                             <div className="flex flex-wrap gap-4 lg:justify-end">
-                                <a href={project.link} target="_blank" rel="noopener noreferrer">
-                                    <Button className="px-8 py-4 bg-black dark:bg-white dark:text-black hover:scale-105 transition-transform uppercase font-bold tracking-widest text-xs">
-                                        View Source Code
-                                        <Rocket className="ml-2 w-4 h-4" />
-                                    </Button>
-                                </a>
+                                {project.liveLink && (
+                                    <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
+                                        <Button className="px-8 py-4 bg-black dark:bg-white dark:text-black uppercase font-bold tracking-widest text-xs">
+                                            Visit the live product
+                                            <ExternalLink className="ml-2 w-4 h-4" />
+                                        </Button>
+                                    </a>
+                                )}
+                                {project.link && (
+                                    <a href={project.link} target="_blank" rel="noopener noreferrer">
+                                        <Button variant="secondary" className="px-8 py-4 uppercase font-bold tracking-widest text-xs">
+                                            Source code
+                                            <Github className="ml-2 w-4 h-4" />
+                                        </Button>
+                                    </a>
+                                )}
                             </div>
                         </div>
 
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-10 border-y border-gray-200 dark:border-gray-800">
                             <div>
-                                <span className="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-3">Partner / Client</span>
-                                <span className="text-lg font-bold text-black dark:text-white italic">{metadata?.client || "Self-Initiated"}</span>
+                                <span className="block text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-3">Client</span>
+                                <span className="text-lg font-bold text-black dark:text-white">{metadata?.client || "Self-initiated"}</span>
                             </div>
                             <div>
-                                <span className="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-3">Industry Vertical</span>
-                                <span className="text-lg font-bold text-black dark:text-white italic">{metadata?.industry || "SaaS"}</span>
+                                <span className="block text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-3">Industry</span>
+                                <span className="text-lg font-bold text-black dark:text-white">{metadata?.industry || "SaaS"}</span>
                             </div>
                             <div>
-                                <span className="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-3">Strategic Goal</span>
-                                <span className="text-lg font-bold text-black dark:text-white italic">{metadata?.type || "Engineering"}</span>
+                                <span className="block text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-3">Product</span>
+                                <span className="text-lg font-bold text-black dark:text-white">{metadata?.type || "Product"}</span>
                             </div>
                             <div>
-                                <span className="block text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-3">Project Timeline</span>
-                                <span className="text-lg font-bold text-black dark:text-white italic">{metadata?.year || "2024"}</span>
+                                <span className="block text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-3">Timeline</span>
+                                <span className="text-lg font-bold text-black dark:text-white">{metadata?.year || "—"}</span>
                             </div>
                         </div>
+
+                        {metadata?.studio && (
+                            <p className="pt-6 text-xs uppercase tracking-[0.2em] text-gray-400">
+                                Delivered via {metadata.studio}
+                            </p>
+                        )}
                     </motion.div>
                 </Container>
             </header>
 
-            {/* Hero Section (Image or Live Embedding) */}
+            {/* Lead image */}
             <Section className="py-0 -mt-10 mb-20">
                 <Container>
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
+                    <motion.figure
+                        initial={{ opacity: 0, scale: 0.98 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-[#222] aspect-video bg-gray-100 dark:bg-[#111]"
+                        transition={{ duration: 0.6, delay: 0.1 }}
+                        className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-[#222] bg-gray-100 dark:bg-[#111]"
                     >
-                        {project.liveLink ? (
-                            <iframe 
-                                src={project.liveLink} 
-                                title={`Live preview of ${project.title}`}
-                                className="w-full h-full border-none"
-                                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                                loading="lazy"
-                            />
-                        ) : (
-                            <img 
-                                src={`${import.meta.env.BASE_URL}${project.image}`} 
-                                alt={project.title} 
-                                className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-1000"
-                            />
-                        )}
-                    </motion.div>
+                        <img
+                            src={`${BASE}${project.image}`}
+                            alt={`${project.title} — main interface`}
+                            width="1920"
+                            height="1080"
+                            decoding="async"
+                            className="w-full h-auto block"
+                        />
+                    </motion.figure>
                 </Container>
             </Section>
 
-            {/* Content Header (Strategy & Goals) */}
+            {/* Narrative */}
             <Section className="pt-0">
                 <Container>
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
                         <div className="lg:col-span-4 lg:sticky lg:top-32 h-fit">
                             <div className="p-8 bg-gray-50 dark:bg-[#111] rounded-3xl border border-gray-100 dark:border-gray-800">
-                                <h2 className="text-2xl font-black mb-8 italic uppercase tracking-tighter dark:text-white">Executive Context</h2>
+                                <h2 className="text-2xl font-bold mb-8 tracking-tight dark:text-white">The brief</h2>
                                 <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-10 text-lg">
                                     {caseStudy?.overview || project.description}
                                 </p>
@@ -145,8 +172,8 @@ const CaseStudyPage = () => {
                                             <Target className="text-accent w-5 h-5" />
                                         </div>
                                         <div>
-                                            <span className="block text-xs font-black uppercase tracking-widest text-gray-400 mb-1">Primary Objective</span>
-                                            <span className="text-sm font-bold dark:text-white leading-snug">{caseStudy?.goal}</span>
+                                            <span className="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">Goal</span>
+                                            <span className="text-sm font-semibold dark:text-white leading-snug">{caseStudy?.goal}</span>
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-4">
@@ -154,8 +181,8 @@ const CaseStudyPage = () => {
                                             <LayoutIcon className="text-red-500 w-5 h-5" />
                                         </div>
                                         <div>
-                                            <span className="block text-xs font-black uppercase tracking-widest text-gray-400 mb-1">Critical Challenge</span>
-                                            <span className="text-sm font-bold dark:text-white leading-snug">{caseStudy?.challenge}</span>
+                                            <span className="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">Hard part</span>
+                                            <span className="text-sm font-semibold dark:text-white leading-snug">{caseStudy?.challenge}</span>
                                         </div>
                                     </div>
                                     {caseStudy?.strategy && (
@@ -164,8 +191,8 @@ const CaseStudyPage = () => {
                                                 <Briefcase className="text-green-500 w-5 h-5" />
                                             </div>
                                             <div>
-                                                <span className="block text-xs font-black uppercase tracking-widest text-gray-400 mb-1">Core Strategy</span>
-                                                <span className="text-sm font-bold dark:text-white leading-snug">{caseStudy.strategy}</span>
+                                                <span className="block text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">Approach</span>
+                                                <span className="text-sm font-semibold dark:text-white leading-snug">{caseStudy.strategy}</span>
                                             </div>
                                         </div>
                                     )}
@@ -173,74 +200,65 @@ const CaseStudyPage = () => {
                             </div>
                         </div>
 
-                        <div className="lg:col-span-8 space-y-32 py-8">
+                        <div className="lg:col-span-8 space-y-24 py-8">
                             {caseStudy?.sections.map((section, idx) => (
-                                <section key={idx} className="relative group">
-                                    <div className="absolute -left-12 top-0 text-[120px] font-black text-gray-100 dark:text-[#111] select-none pointer-events-none opacity-50 group-hover:text-accent/10 transition-colors">
-                                        0{idx + 1}
-                                    </div>
-                                    <div className="relative z-10">
-                                        <h3 className="text-3xl font-black mb-8 italic uppercase tracking-tighter dark:text-white">
-                                            {section.title}
-                                        </h3>
-                                        <p className="text-xl text-gray-600 dark:text-gray-300 leading-relaxed mb-12">
-                                            {section.content}
-                                        </p>
-                                        
-                                        {section.list && (
-                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
-                                                {section.list.map((item, i) => (
-                                                    <div key={i} className="flex items-center gap-4 p-5 bg-white dark:bg-[#111] rounded-2xl border border-gray-100 dark:border-gray-800 hover:border-accent/30 transition-all hover:shadow-lg">
-                                                        <div className="w-2 h-2 rounded-full bg-accent shrink-0" />
-                                                        <span className="text-gray-700 dark:text-gray-300 font-bold text-sm uppercase tracking-tight">{item}</span>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        )}
+                                <section key={idx} className="relative">
+                                    <h3 className="text-2xl md:text-3xl font-bold mb-6 tracking-tight dark:text-white">
+                                        {section.title}
+                                    </h3>
+                                    <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed mb-10">
+                                        {section.content}
+                                    </p>
 
-                                        {section.impact && (
-                                            <motion.div
-                                                initial={{ opacity: 0, x: 20 }}
-                                                whileInView={{ opacity: 1, x: 0 }}
-                                                viewport={{ once: true }}
-                                                className="p-10 bg-black dark:bg-[#111] rounded-[2rem] text-white shadow-2xl relative overflow-hidden"
-                                            >
-                                                <div className="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full -translate-y-32 translate-x-32 blur-[80px]" />
-                                                <div className="flex items-center gap-4 mb-6 relative z-10">
-                                                    <div className="w-10 h-10 rounded-full bg-yellow-400 flex items-center justify-center">
-                                                        <Zap className="text-black fill-black w-5 h-5" />
-                                                    </div>
-                                                    <span className="text-xs uppercase tracking-[0.3em] font-black text-gray-400">Engineering Impact</span>
+                                    {section.list && (
+                                        <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+                                            {section.list.map((item, i) => (
+                                                <li key={i} className="flex items-start gap-4 p-5 bg-white dark:bg-[#111] rounded-2xl border border-gray-100 dark:border-gray-800">
+                                                    <div className="w-2 h-2 mt-2 rounded-full bg-accent shrink-0" />
+                                                    <span className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">{item}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+
+                                    {section.impact && (
+                                        <div className="p-10 bg-black dark:bg-[#111] rounded-[2rem] text-white shadow-2xl relative overflow-hidden">
+                                            <div className="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full -translate-y-32 translate-x-32 blur-[80px]" />
+                                            <div className="flex items-center gap-4 mb-6 relative z-10">
+                                                <div className="w-10 h-10 rounded-full bg-yellow-400 flex items-center justify-center">
+                                                    <Zap className="text-black fill-black w-5 h-5" />
                                                 </div>
-                                                <h4 className="text-4xl font-black mb-4 uppercase italic leading-tight tracking-tighter relative z-10">{section.impact.metric}</h4>
-                                                <p className="text-gray-400 text-lg leading-relaxed relative z-10">{section.impact.description}</p>
-                                            </motion.div>
-                                        )}
-                                    </div>
+                                                <span className="text-xs uppercase tracking-[0.3em] font-bold text-gray-400">Result</span>
+                                            </div>
+                                            <h4 className="text-3xl md:text-4xl font-bold mb-4 leading-tight tracking-tight relative z-10">{section.impact.metric}</h4>
+                                            <p className="text-gray-400 text-lg leading-relaxed relative z-10">{section.impact.description}</p>
+                                        </div>
+                                    )}
                                 </section>
                             ))}
-                            {/* Project Gallery */}
+
                             {project.gallery && project.gallery.length > 1 && (
-                                <div className="relative pt-20">
-                                    <h3 className="text-3xl font-black mb-8 italic uppercase tracking-tighter dark:text-white flex items-center gap-4">
-                                        <span className="text-accent opacity-30 text-5xl not-italic">/</span>
-                                        System Gallery
+                                <div className="relative pt-4">
+                                    <h3 className="text-2xl md:text-3xl font-bold mb-8 tracking-tight dark:text-white">
+                                        Screens
                                     </h3>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                    <div className={isMobileProduct
+                                        ? "grid grid-cols-2 lg:grid-cols-4 gap-5"
+                                        : "grid grid-cols-1 md:grid-cols-2 gap-8"}
+                                    >
                                         {project.gallery.map((img, i) => (
-                                            <motion.div 
+                                            <figure
                                                 key={i}
-                                                initial={{ opacity: 0, y: 20 }}
-                                                whileInView={{ opacity: 1, y: 0 }}
-                                                viewport={{ once: true }}
-                                                className="rounded-3xl overflow-hidden border border-gray-100 dark:border-gray-800 shadow-xl aspect-video bg-gray-50 dark:bg-[#111]"
+                                                className="rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-800 shadow-lg bg-gray-50 dark:bg-[#111]"
                                             >
-                                                <img 
-                                                    src={`${import.meta.env.BASE_URL}${img}`} 
-                                                    alt={`${project.title} screen ${i + 1}`}
-                                                    className="w-full h-full object-cover object-top hover:scale-110 transition-transform duration-700"
+                                                <img
+                                                    src={`${BASE}${img}`}
+                                                    alt={`${project.title} — screen ${i + 1}`}
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    className="w-full h-auto block"
                                                 />
-                                            </motion.div>
+                                            </figure>
                                         ))}
                                     </div>
                                 </div>
@@ -250,41 +268,19 @@ const CaseStudyPage = () => {
                 </Container>
             </Section>
 
-            {/* Next Project */}
-            {project.id < projects.length && (
-                <section className="py-32 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-[#0C0C0C]">
+            {/* Next project */}
+            {hasNext && (
+                <section className="py-28 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-[#0C0C0C]">
                     <Container>
                         <div className="flex flex-col items-center text-center">
-                            <span className="text-[10px] font-black text-gray-400 uppercase tracking-[0.4em] mb-10 px-6 py-2 border border-gray-200 dark:border-gray-800 rounded-full">Next Case Study</span>
-                            <h2 className="text-5xl md:text-8xl font-black mb-12 italic uppercase tracking-tighter dark:text-white leading-[0.85]">
-                                {projects[project.id].title.split(' ').map((word, i) => (
-                                    <span key={i} className={i % 2 === 1 ? "text-accent" : ""}> {word} </span>
-                                ))}
+                            <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.4em] mb-8 px-6 py-2 border border-gray-200 dark:border-gray-800 rounded-full">Next case study</span>
+                            <h2 className="text-4xl md:text-6xl font-bold mb-10 tracking-tight dark:text-white leading-tight max-w-3xl">
+                                {nextProject.title}
                             </h2>
-                            <Link to={`/project/${project.id + 1}`}>
-                                <Button className="group uppercase px-12 py-5 bg-black dark:bg-white dark:text-black border-none text-sm font-black tracking-widest hover:scale-105 transition-transform">
-                                    Analyze Project
+                            <Link to={`/project/${nextProject.slug || nextProject.id}`}>
+                                <Button className="group uppercase px-10 py-4 bg-black dark:bg-white dark:text-black border-none text-xs font-bold tracking-widest">
+                                    Read it
                                     <ChevronRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
-                                </Button>
-                            </Link>
-                        </div>
-                    </Container>
-                </section>
-            )}
-
-            {project.id === projects.length && (
-                <section className="py-32 border-t border-gray-100 dark:border-gray-800 bg-black dark:bg-[#111] text-white relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-full h-full opacity-30">
-                         <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-accent blur-[150px]" />
-                    </div>
-                    <Container className="relative z-10">
-                        <div className="flex flex-col items-center text-center">
-                            <span className="text-[10px] font-black text-gray-500 uppercase tracking-[0.4em] mb-10">End of Portfolio</span>
-                            <h2 className="text-5xl md:text-7xl font-black mb-12 italic uppercase tracking-tighter leading-tight max-w-4xl">Ready to engineer high-performance systems?</h2>
-                            <Link to="/">
-                                <Button className="group uppercase px-12 py-5 bg-white text-black hover:bg-gray-100 border-none text-sm font-black tracking-widest">
-                                    <ArrowLeft className="mr-2 w-5 h-5 transition-transform group-hover:-translate-x-1" />
-                                    Return to Overview
                                 </Button>
                             </Link>
                         </div>

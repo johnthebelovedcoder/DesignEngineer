@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Timilehin Oripeloye | Design Engineer</title>
+    <script>
+      // GitHub Pages has no SPA rewrite rule. Encode the requested path as a
+      // query param and hand it back to index.html, which restores the URL.
+      (function () {
+        var base = '/DesignEngineer/';
+        // Hand the full requested path (base included) to index.html, which
+        // restores it before React Router mounts.
+        var full = window.location.pathname + window.location.search;
+        window.location.replace(
+          base + '?p=' + encodeURIComponent(full) + window.location.hash
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

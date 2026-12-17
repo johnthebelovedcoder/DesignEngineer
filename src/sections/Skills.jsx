@@ -19,8 +19,8 @@ const Skills = () => {
       <Container>
         <div className="mb-16">
           <h2 className="text-3xl font-bold mb-4 dark:text-white">Core Skills</h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400 max-w-4xl">
-            Keywords recruiters search: Design Engineer, Product Engineer, React, Next.js, React Native, TypeScript, Design Systems, Accessibility.
+          <p className="text-sm text-gray-500 dark:text-gray-400 max-w-2xl mb-4">
+            The tools I reach for most. Everything listed here appears in work shipped above.
           </p>
           <div className="h-1 w-12 bg-black dark:bg-white"></div>
         </div>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://johnthebelovedcoder.github.io/DesignEngineer/sitemap.xml

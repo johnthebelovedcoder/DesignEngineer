@@ -25,6 +25,10 @@ const Hero = () => {
                         I design user experiences and ship them to production across web and mobile.
                         <span className="text-black dark:text-white font-medium not-italic block mt-2">5+ years blending product design, design systems, and frontend engineering.</span>
                     </p>
+                    <p className="flex flex-wrap items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mb-10 -mt-4">
+                        <span className="w-2 h-2 rounded-full bg-green-500" aria-hidden="true" />
+                        {personalInfo.availability} · {personalInfo.location} · {personalInfo.timezone}
+                    </p>
                     <div className="flex flex-wrap gap-4">
                         <Button href="#work">
                             View Work

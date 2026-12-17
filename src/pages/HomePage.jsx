@@ -35,12 +35,14 @@ const HomePage = () => {
             className="min-h-screen bg-white dark:bg-[#0A0A0A] text-black dark:text-white scroll-smooth"
         >
             <Navbar />
-            <Hero />
-            <About />
-            <SelectedWork />
-            <Skills />
-            <Experience />
-            <Contact />
+            <main id="main">
+                <Hero />
+                <About />
+                <SelectedWork />
+                <Skills />
+                <Experience />
+                <Contact />
+            </main>
             <Footer />
         </motion.div>
     );

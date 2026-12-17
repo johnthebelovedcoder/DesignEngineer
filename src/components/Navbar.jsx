@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Sun, Moon, Menu, X } from 'lucide-react';
-import { useDarkMode } from '../context/DarkModeContext';
+import { useDarkMode } from '../context/useDarkMode';
 import { useState, useEffect } from 'react';
 
 const navLinks = [
@@ -42,6 +42,8 @@ export const Navbar = () => {
     };
 
     return (
+        <>
+        <a href="#main" className="skip-link">Skip to content</a>
         <nav
             className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
                 scrolled
@@ -55,7 +57,8 @@ export const Navbar = () => {
                     to="/"
                     className="text-lg font-bold tracking-tight dark:text-white transition-colors"
                 >
-                    Portfolio
+                    Timilehin Oripeloye
+                    <span className="hidden sm:inline font-normal text-gray-400"> · Design Engineer</span>
                 </Link>
 
                 {/* Desktop Nav */}
@@ -134,5 +137,6 @@ export const Navbar = () => {
                 </div>
             )}
         </nav>
+        </>
     );
 };

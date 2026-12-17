@@ -23,13 +23,16 @@ const About = () => {
                             I work where product design meets engineering. Instead of stopping at mockups, I build the interface, define reusable patterns, and collaborate closely with product teams from discovery to launch.
                         </p>
                         <div className="bg-gray-50 dark:bg-[#111] border border-gray-200 dark:border-gray-800 rounded-2xl p-6 mb-6">
-                            <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">Recruiter Snapshot</h3>
+                            <h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-3">What I'm looking for</h3>
                             <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                                I design with product goals in mind and build with production quality in mind.
-                                I am open to Design Engineer and Product Engineer roles across web and mobile teams.
+                                Design Engineer, Product Engineer and frontend roles on teams that take craft seriously —
+                                web or mobile, product or design systems.
+                            </p>
+                            <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mt-3">
+                                Based in {personalInfo.location} · {personalInfo.timezone}. {personalInfo.availability}.
                             </p>
                             <p className="text-xs text-gray-500 mt-3">
-                                Core stack: React, Next.js, React Native, TypeScript, Design Systems, Accessibility, Performance Optimization
+                                Core stack: React, Next.js, TypeScript, Flutter, Tailwind, design systems, accessibility, performance.
                             </p>
                         </div>
                         <div className="flex flex-wrap gap-12 mt-10">
@@ -38,12 +41,12 @@ const About = () => {
                                 <span className="text-sm text-gray-400 uppercase tracking-wider">Years Experience</span>
                             </div>
                             <div>
-                                <span className="block text-3xl font-bold text-black dark:text-white italic">90+</span>
-                                <span className="text-sm text-gray-400 uppercase tracking-wider">Lighthouse Score</span>
+                                <span className="block text-3xl font-bold text-black dark:text-white italic">738</span>
+                                <span className="text-sm text-gray-400 uppercase tracking-wider">Tests On One Product</span>
                             </div>
                             <div>
-                                <span className="block text-3xl font-bold text-black dark:text-white italic">65%</span>
-                                <span className="text-sm text-gray-400 uppercase tracking-wider">Bundle Reduction</span>
+                                <span className="block text-3xl font-bold text-black dark:text-white italic">3</span>
+                                <span className="text-sm text-gray-400 uppercase tracking-wider">Platforms, One Codebase</span>
                             </div>
                         </div>
                     </motion.div>
@@ -71,7 +74,11 @@ const About = () => {
                             </li>
                             <li className="flex items-center gap-3">
                                 <div className="w-1.5 h-1.5 bg-accent rounded-full"></div>
-                                <span>Travel & Web3</span>
+                                <span>AgriTech & ERP</span>
+                            </li>
+                            <li className="flex items-center gap-3">
+                                <div className="w-1.5 h-1.5 bg-accent rounded-full"></div>
+                                <span>EdTech</span>
                             </li>
                             <li className="flex items-center gap-3">
                                 <div className="w-1.5 h-1.5 bg-accent rounded-full"></div>
@@ -88,8 +95,8 @@ const About = () => {
                             </p>
                         </div>
                         <div className="mt-8 pt-6 border-t border-gray-800">
-                            <p className="text-sm text-gray-400 italic">
-                                "Great product experiences come from clear design thinking and careful implementation."
+                            <p className="text-sm text-gray-400">
+                                <span className="text-white font-semibold">Client work delivered via:</span> {personalInfo.studio}
                             </p>
                         </div>
                     </motion.div>

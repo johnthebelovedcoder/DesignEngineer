@@ -14,22 +14,33 @@ const Footer = () => {
                     </div>
 
                     <div className="flex flex-col md:flex-row items-center gap-6 text-sm text-gray-400 font-medium">
-                        {/* Performance Badge */}
-                        <div className="flex items-center gap-3 px-3 py-1 bg-gray-50 dark:bg-white/5 rounded-full border border-gray-100 dark:border-white/10">
-                            <div className="flex items-center gap-1.5">
-                                <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
-                                <span className="text-[10px] uppercase tracking-tighter text-gray-500">System Status: Optimal</span>
-                            </div>
-                            <div className="w-px h-3 bg-gray-200 dark:bg-white/10"></div>
-                            <div className="flex items-center gap-1.5">
-                                <span className="text-[10px] uppercase tracking-tighter text-gray-500">Lighthouse: 98/100</span>
-                            </div>
-                        </div>
-
-                        <div className="flex items-center gap-4">
-                            <span>Built with React + Vite + Tailwind</span>
+                        <div className="flex flex-wrap items-center justify-center gap-4">
+                            <a
+                                href="mailto:timilehinoripeloye@gmail.com"
+                                className="hover:text-black dark:hover:text-white transition-colors"
+                            >
+                                Email
+                            </a>
                             <div className="w-1 h-1 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
-                            <a href="#" className="hover:text-black dark:hover:text-white transition-colors">Back to top</a>
+                            <a
+                                href="https://www.linkedin.com/in/oripeloye-timilehin-6a2835156/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-black dark:hover:text-white transition-colors"
+                            >
+                                LinkedIn
+                            </a>
+                            <div className="w-1 h-1 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
+                            <a
+                                href="https://github.com/johnthebelovedcoder"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-black dark:hover:text-white transition-colors"
+                            >
+                                GitHub
+                            </a>
+                            <div className="w-1 h-1 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
+                            <span>Built with React, Vite and Tailwind</span>
                         </div>
                     </div>
                 </div>

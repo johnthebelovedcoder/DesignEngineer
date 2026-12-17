@@ -1,55 +1,72 @@
-# Premium Designer Portfolio
+# Timilehin Oripeloye — Design Engineer Portfolio
 
-A modern, minimal portfolio website designed for a Senior Product Designer. Built with **React**, **Vite**, and **Tailwind CSS**.
+Portfolio and case studies for **Timilehin Oripeloye**, a Design Engineer working across product design and frontend engineering on web and mobile.
 
-## Features
+**Live:** https://johnthebelovedcoder.github.io/DesignEngineer/
 
-- **Minimal & Premium Aesthetic**: Grid-based layout inspired by Apple, Linear, and Vercel.
-- **Product-Focused Microcopy**: Emphasizes systems thinking, scalability, and impact.
-- **Fully Responsive**: Optimized for all screen sizes from mobile to desktop.
-- **Smooth Interactions**: Subtle fade-ins and hover effects powered by Framer Motion.
-- **Clean Architecture**: Organized into reusable components and logical sections.
+## Case studies
 
-## Tech Stack
+| Project | What it is | Stack |
+| --- | --- | --- |
+| **BioAssetPro** | Farm ERP for Nigerian livestock operations where every operational record is also a financial posting | React, TypeScript, double-entry ledger UI |
+| **CityRider** | Courier operations platform: dispatcher console, rider queue, customer portal, public tracking | Next.js 15, NestJS 10, Turborepo, PostgreSQL, Prisma |
+| **CredBevy** | Consumer lending and wallet product shipping to Android, iOS and web | Flutter, Dart, Laravel |
+| **Ariya** | End-to-end event planning platform — websites, registries, guests, vendors, ticketing, budgets, seating | React, Vite, NestJS, Prisma, PostgreSQL |
 
-- **React 19**: Modern functional components with hooks.
-- **Vite**: Ultra-fast build tool and dev server.
-- **Tailwind CSS**: Utility-first styling for maximum performance.
-- **Lucide React**: Clean, consistent iconography.
-- **Framer Motion**: Smooth micro-interactions.
+Client work delivered via **Airovia Technologies**.
 
-## Project Structure
+## Tech stack
 
-```text
-/src
-  /components     # Reusable UI elements (Button, Card, Section, Container)
-  /sections       # Main page sections (Hero, About, Work, etc.)
-  /data           # Content and project definitions
-  /assets         # Static assets and icons
-  App.jsx         # Main application assembly
-  index.css       # Global styles and Tailwind base
+- **React 19** with React Router 7
+- **Vite** for build and dev server
+- **Tailwind CSS v4** via `@tailwindcss/vite`
+- **Framer Motion** for transitions, wrapped in `MotionConfig reducedMotion="user"`
+- **Lucide React** for iconography
+
+## Running locally
+
+```bash
+npm install
+npm run dev      # http://localhost:5173/DesignEngineer/
+npm run build
+npm run preview
+npm run lint
 ```
 
-## Getting Started
+## Deploying
 
-1. **Install Dependencies**:
-   ```bash
-   npm install
-   ```
+```bash
+npm run deploy   # builds, then publishes dist/ to the gh-pages branch
+```
 
-2. **Run Development Server**:
-   ```bash
-   npm run dev
-   ```
+The site is served from the `/DesignEngineer/` base path (`vite.config.js`). Because GitHub Pages
+has no SPA rewrite rule, `public/404.html` encodes the requested path into a query string and
+`index.html` restores it before React Router mounts — so deep links such as
+`/DesignEngineer/project/ariya` work when shared or indexed.
 
-3. **Build for Production**:
-   ```bash
-   npm run build
-   ```
+## Structure
 
-## Design Philosophy
+```text
+public/
+  assets/          Project screenshots
+  404.html         SPA deep-link redirect for GitHub Pages
+  favicon.svg      Monogram favicon
+  og-image.png     1200×630 social preview card
+  robots.txt
+  sitemap.xml
+src/
+  components/      Button, Navbar, ProjectCard, TimelineItem, Layout
+  sections/        Hero, About, SelectedWork, Skills, Experience, Contact, Footer
+  pages/           HomePage, CaseStudyPage
+  data/content.js  All copy, projects and experience — the single source of truth
+  context/         Dark mode (light is the default; dark is opt-in and remembered)
+```
 
-This portfolio is built with the "Designer who Codes" persona in mind. It prioritizes:
-1. **Hierarchy**: Large, bold typography for immediate impact.
-2. **Whitespace**: Intentional breathing room to let the work shine.
-3. **Systems Thinking**: Evidence of product logic and complex workflow management throughout the microcopy.
+All copy lives in `src/data/content.js`. Editing the portfolio means editing that one file.
+
+## Accessibility
+
+- Skip link to main content
+- Visible `:focus-visible` ring across interactive elements
+- `prefers-reduced-motion` honoured in both CSS and Framer Motion
+- Alt text on every project image
