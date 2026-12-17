@@ -159,7 +159,7 @@ export const projects = [
             studio: "Airovia Technologies",
             industry: "Consumer Lending",
             type: "Lending & Wallet Product",
-            year: "2022 – Present"
+            year: "2022 – 2026"
         },
         gallery: [
             "assets/credbevy-screen-1.png",
@@ -269,12 +269,11 @@ export const projects = [
 
 export const experience = [
     {
-        // TODO (Timilehin): confirm the period — set to the year the engagement ran.
         role: "Design Engineer",
         company: "BioAssetPro",
         location: "Lagos, Nigeria · Remote",
-        period: "2026",
-        type: "Contract",
+        period: "Feb 2026 – Present",
+        type: "Full-time",
         summary: "Designed and built an integrated farm ERP for Nigerian livestock operations, where every operational record is simultaneously a financial posting.",
         bullets: [
             "Designed two readings of one dataset — an operational surface for flocks, daily rounds, incubation, feeding and health, and a finance surface for buying, selling, stores, money and books — so each role meets the same record in its own vocabulary.",
@@ -304,9 +303,9 @@ export const experience = [
         role: "Senior Design Engineer",
         company: "CredBevy",
         location: "Nigeria",
-        period: "Sep 2022 – Present",
+        period: "Dec 2022 – Feb 2026",
         type: "Full-time",
-        summary: "Leading the bridge between product design and engineering on a consumer lending and wallet product shipping to Android, iOS and web.",
+        summary: "Led the bridge between product design and engineering on a consumer lending and wallet product shipping to Android, iOS and web.",
         bullets: [
             "Shipped a multi-flavour Flutter client to Android, iOS and web from one codebase, including an offline sandbox mode for demos and QA.",
             "Built the loan comparison, application, wallet and repayment journeys against a Laravel API covering loans, wallets, repayments and bank account linking.",
@@ -359,8 +358,8 @@ export const experience = [
         role: "Lead Design Engineer",
         company: "Davino Group of Companies",
         location: "Nigeria, Kenya, Guinea",
-        period: "Jul 2022 – Dec 2022",
-        type: "Contract",
+        period: "Sep 2022 – Dec 2022",
+        type: "Full-time",
         summary: "Directed frontend strategy and UX implementation for corporate platforms across three international markets.",
         bullets: [
             "Integrated headless CMS platforms (Sanity and Contentful) so non-technical teams could publish independently.",
@@ -372,8 +371,8 @@ export const experience = [
         role: "Founding Design Engineer",
         company: "TeenPay Africa",
         location: "Nigeria",
-        period: "Sep 2021 – Sep 2022",
-        type: "Contract",
+        period: "Mar 2022 – Sep 2022",
+        type: "Full-time",
         summary: "Established the design-to-code foundation for a cross-platform fintech product, ensuring high-fidelity delivery across web and mobile.",
         bullets: [
             "Set up a Turborepo monorepo with shared types and schemas across web and mobile clients.",
@@ -387,7 +386,7 @@ export const experience = [
         company: "XXOL Care",
         location: "Nigeria",
         period: "Aug 2021 – Mar 2022",
-        type: "Contract",
+        type: "Full-time",
         summary: "Led UX modernization and performance overhaul, migrating a legacy SPA to a polished Next.js experience.",
         bullets: [
             "Modeled multi-step booking flows in XState to eliminate unpredictable interface states.",
