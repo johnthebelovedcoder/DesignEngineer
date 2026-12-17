@@ -13,12 +13,16 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
-                    className="w-full"
+                    className="w-full @container"
                 >
                     <span className="inline-block text-accent font-semibold tracking-wider uppercase text-sm mb-6 italic">
                         {personalInfo.title}
                     </span>
-                    <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-[1.1] uppercase italic dark:text-white">
+                    {/* Sized against the column, not the viewport, so the name fills the
+                        measure at every width instead of only the ones a vw value
+                        happens to suit. The 7rem cap stops it growing once the
+                        column itself stops at max-w-7xl. */}
+                    <h1 className="text-[clamp(2.5rem,9.4cqw,7rem)] font-bold mb-8 leading-[1.05] uppercase italic dark:text-white">
                         {personalInfo.name}
                     </h1>
                     <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-10 leading-relaxed italic max-w-3xl">
