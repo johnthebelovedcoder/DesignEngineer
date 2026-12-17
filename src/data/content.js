@@ -286,11 +286,10 @@ export const experience = [
         ]
     },
     {
-        // TODO (Timilehin): confirm the period — set to the year the engagement ran.
         role: "Design Engineer",
         company: "CityRider Logistics",
         location: "Lagos, Nigeria · Remote",
-        period: "2026",
+        period: "Nov 2026",
         type: "Contract",
         summary: "Designed and built a courier operations platform covering the full delivery lifecycle — dispatch, delivery, invoicing and the books behind them.",
         bullets: [
