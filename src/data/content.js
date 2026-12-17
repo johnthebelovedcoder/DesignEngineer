@@ -417,8 +417,8 @@ export const personalInfo = {
     availability: "Open to remote roles with EU and US-East overlap",
     linkedin: "linkedin.com/in/oripeloye-timilehin-6a2835156",
     github: "github.com/johnthebelovedcoder",
-    portfolio: "johnthebelovedcoder.github.io/DesignEngineer",
-    portfolioUrl: "https://johnthebelovedcoder.github.io/DesignEngineer/",
+    portfolio: "design-engineer-ten.vercel.app",
+    portfolioUrl: "https://design-engineer-ten.vercel.app/",
     studio: "Airovia Technologies",
     summary: "I am a Design Engineer with 5+ years of experience building high-fidelity web and mobile products. I work at the intersection of design thinking and production code, specialising in design systems, interaction design, and performant frontend architecture.",
     education: "B.Eng, Mechanical Engineering — University of Lagos (UNILAG) | 2015 – 2020"

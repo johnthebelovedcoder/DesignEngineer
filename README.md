@@ -2,7 +2,7 @@
 
 Portfolio and case studies for **Timilehin Oripeloye**, a Design Engineer working across product design and frontend engineering on web and mobile.
 
-**Live:** https://johnthebelovedcoder.github.io/DesignEngineer/
+**Live:** https://design-engineer-ten.vercel.app/
 
 ## Case studies
 
@@ -35,21 +35,17 @@ npm run lint
 
 ## Deploying
 
-```bash
-npm run deploy   # builds, then publishes dist/ to the gh-pages branch
-```
+Vercel builds and deploys on every push to `main`; there is no deploy script to run.
 
-The site is served from the `/DesignEngineer/` base path (`vite.config.js`). Because GitHub Pages
-has no SPA rewrite rule, `public/404.html` encodes the requested path into a query string and
-`index.html` restores it before React Router mounts — so deep links such as
-`/DesignEngineer/project/ariya` work when shared or indexed.
+The site is served from the root, so `vite.config.js` sets no base path. `vercel.json` rewrites
+every request that does not match a file to `index.html`, which is what makes deep links such as
+`/project/ariya` resolve when shared or indexed.
 
 ## Structure
 
 ```text
 public/
   assets/          Project screenshots
-  404.html         SPA deep-link redirect for GitHub Pages
   favicon.svg      Monogram favicon
   og-image.png     1200×630 social preview card
   robots.txt

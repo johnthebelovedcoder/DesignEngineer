@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://johnthebelovedcoder.github.io/DesignEngineer/sitemap.xml
+Sitemap: https://design-engineer-ten.vercel.app/sitemap.xml
