@@ -29,14 +29,9 @@
   .skills div { margin-bottom: 3.2pt; }
   .skills b { display: inline-block; min-width: 92pt; font-weight: 700; }
   .job { margin-bottom: 5.6pt; }
-  .job-head { break-after: avoid; page-break-after: avoid; display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
-  .job-title { font-weight: 700; font-size: 10pt; }
-  .job-meta { font-size: 8.6pt; color: #444; white-space: nowrap; }
+  .job-title { break-after: avoid; page-break-after: avoid; font-weight: 700; font-size: 10pt; }
   .job-sub { break-after: avoid; page-break-after: avoid; font-size: 9pt; color: #444; margin: 1pt 0 3.5pt; }
-  .tag {
-    font-size: 7.4pt; text-transform: uppercase; letter-spacing: .5px;
-    border: .8pt solid #999; border-radius: 7pt; padding: 0.5pt 5pt; color: #444; margin-left: 5pt;
-  }
+  .job-co { font-weight: 600; color: #333; }
   ul { margin: 0 0 0 14pt; padding: 0; }
   li { margin-bottom: 1.8pt; page-break-inside: avoid; }
   .proj { margin-bottom: 5pt; page-break-inside: avoid; }
@@ -94,11 +89,8 @@
 
 <h2>Professional Experience</h2>
 <div class="job">
-  <div class="job-head">
-    <span class="job-title">Design Engineer<span class="tag">Full-time</span></span>
-    <span class="job-meta">Feb 2026 – Present</span>
-  </div>
-  <div class="job-sub">BioAssetPro — Lagos, Nigeria (Remote)</div>
+  <div class="job-title">Design Engineer <span class="job-co">| BioAssetPro</span></div>
+  <div class="job-sub">Lagos, Nigeria (Remote) | Feb 2026 – Present | Full-time</div>
   <ul>
     <li>Designed two readings of one dataset — an operational surface (flocks, daily rounds, feeding, health) and a finance surface (buying, selling, stores, books) — so each role meets the same record in its own vocabulary.</li>
     <li>Built the interface over a double-entry ledger, with plain-language explanations of each posting, so farm staff never have to read a journal entry.</li>
@@ -109,11 +101,8 @@
 </div>
 
 <div class="job">
-  <div class="job-head">
-    <span class="job-title">Design Engineer<span class="tag">Contract</span></span>
-    <span class="job-meta">2026</span>
-  </div>
-  <div class="job-sub">CityRider Logistics — Lagos, Nigeria (Remote)</div>
+  <div class="job-title">Design Engineer <span class="job-co">| CityRider Logistics</span></div>
+  <div class="job-sub">Lagos, Nigeria (Remote) | 2026 | Contract</div>
   <ul>
     <li>Shipped four surfaces from one shared component library: a dispatcher console, a mobile-first rider queue, a customer portal and public package tracking.</li>
     <li>Built a Turborepo and pnpm monorepo on Next.js 15 App Router and NestJS 10, with shared packages for types, UI, validation and database access.</li>
@@ -124,11 +113,8 @@
 </div>
 
 <div class="job">
-  <div class="job-head">
-    <span class="job-title">Senior Design Engineer<span class="tag">Full-time</span></span>
-    <span class="job-meta">Dec 2022 – Feb 2026</span>
-  </div>
-  <div class="job-sub">CredBevy — Nigeria</div>
+  <div class="job-title">Senior Design Engineer <span class="job-co">| CredBevy</span></div>
+  <div class="job-sub">Nigeria | Dec 2022 – Feb 2026 | Full-time</div>
   <ul>
     <li>Shipped a multi-flavour Flutter client to Android, iOS and web from one codebase, including an offline sandbox mode for demos and QA.</li>
     <li>Built loan comparison, application, wallet and repayment journeys against a Laravel API covering loans, wallets, repayments and bank account linking.</li>
@@ -138,11 +124,8 @@
 </div>
 
 <div class="job">
-  <div class="job-head">
-    <span class="job-title">Design Engineer<span class="tag">Contract</span></span>
-    <span class="job-meta">Aug 2024 – Aug 2025</span>
-  </div>
-  <div class="job-sub">Plearnty (Sterling Bank Subsidiary) — Nigeria</div>
+  <div class="job-title">Design Engineer <span class="job-co">| Plearnty (Sterling Bank Subsidiary)</span></div>
+  <div class="job-sub">Nigeria | Aug 2024 – Aug 2025 | Contract</div>
   <ul>
     <li>Engineered a high-performance quiz interface for a gamified learning platform, optimised for fast feedback loops and smooth transitions.</li>
     <li>Translated gamification concepts into a scalable, accessible, high-fidelity UI with product stakeholders.</li>
@@ -151,11 +134,8 @@
 </div>
 
 <div class="job">
-  <div class="job-head">
-    <span class="job-title">Design Engineer — Design Systems Lead<span class="tag">Contract</span></span>
-    <span class="job-meta">Jul 2023 – Jul 2024</span>
-  </div>
-  <div class="job-sub">Business in My Pocket (BiMP) — Nigeria</div>
+  <div class="job-title">Design Engineer — Design Systems Lead <span class="job-co">| Business in My Pocket (BiMP)</span></div>
+  <div class="job-sub">Nigeria | Jul 2023 – Jul 2024 | Contract</div>
   <ul>
     <li>Built a headless component library with Radix UI, delivering accessible keyboard-first interactions across a real estate marketplace.</li>
     <li>Documented components in Storybook and added Chromatic visual regression tests to prevent UI drift.</li>
@@ -165,11 +145,8 @@
 </div>
 
 <div class="job">
-  <div class="job-head">
-    <span class="job-title">Design Engineer<span class="tag">Contract</span></span>
-    <span class="job-meta">Sep 2023 – Dec 2023</span>
-  </div>
-  <div class="job-sub">Total IT Stores — Nigeria</div>
+  <div class="job-title">Design Engineer <span class="job-co">| Total IT Stores</span></div>
+  <div class="job-sub">Nigeria | Sep 2023 – Dec 2023 | Contract</div>
   <ul>
     <li>Delivered SEO-optimised Next.js storefronts with minimal client payloads and faster page loads.</li>
     <li>Implemented reliable client-side state for advanced product filters and dynamic catalog search.</li>
@@ -178,11 +155,8 @@
 </div>
 
 <div class="job">
-  <div class="job-head">
-    <span class="job-title">Lead Design Engineer<span class="tag">Full-time</span></span>
-    <span class="job-meta">Sep 2022 – Dec 2022</span>
-  </div>
-  <div class="job-sub">Davino Group of Companies — Nigeria, Kenya, Guinea</div>
+  <div class="job-title">Lead Design Engineer <span class="job-co">| Davino Group of Companies</span></div>
+  <div class="job-sub">Nigeria, Kenya, Guinea | Sep 2022 – Dec 2022 | Full-time</div>
   <ul>
     <li>Directed frontend strategy and UX implementation for corporate platforms across three international markets.</li>
     <li>Integrated Sanity and Contentful so non-technical teams could publish independently.</li>
@@ -191,11 +165,8 @@
 </div>
 
 <div class="job">
-  <div class="job-head">
-    <span class="job-title">Founding Design Engineer<span class="tag">Full-time</span></span>
-    <span class="job-meta">Mar 2022 – Sep 2022</span>
-  </div>
-  <div class="job-sub">TeenPay Africa — Nigeria</div>
+  <div class="job-title">Founding Design Engineer <span class="job-co">| TeenPay Africa</span></div>
+  <div class="job-sub">Nigeria | Mar 2022 – Sep 2022 | Full-time</div>
   <ul>
     <li>Set up a Turborepo monorepo with shared types and schemas across web and mobile clients.</li>
     <li>Designed React Native Reanimated flows holding 60fps on both iOS and Android.</li>
@@ -204,11 +175,8 @@
 </div>
 
 <div class="job">
-  <div class="job-head">
-    <span class="job-title">Design Engineer<span class="tag">Full-time</span></span>
-    <span class="job-meta">Aug 2021 – Mar 2022</span>
-  </div>
-  <div class="job-sub">XXOL Care — Nigeria</div>
+  <div class="job-title">Design Engineer <span class="job-co">| XXOL Care</span></div>
+  <div class="job-sub">Nigeria | Aug 2021 – Mar 2022 | Full-time</div>
   <ul>
     <li>Modelled multi-step booking flows in XState, eliminating unpredictable interface states.</li>
     <li>Applied edge caching, dynamic imports and next/image optimisation to reduce LCP by over 50%.</li>
