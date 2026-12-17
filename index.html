@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FAFAFA" />
 
-    <link rel="icon" type="image/svg+xml" href="/DesignEngineer/favicon.svg" />
-    <link rel="apple-touch-icon" href="/DesignEngineer/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%favicon.svg" />
     <link rel="canonical" href="https://johnthebelovedcoder.github.io/DesignEngineer/" />
 
     <title>Timilehin Oripeloye | Design Engineer (Web & Mobile)</title>
@@ -89,8 +89,9 @@
     <script>
       (function () {
         var redirect = new URLSearchParams(window.location.search).get('p');
-        // Only accept a same-origin, same-base path, never an absolute URL.
-        if (redirect && redirect.indexOf('/DesignEngineer/') === 0) {
+        // Only accept a same-origin path, never an absolute URL or a
+        // protocol-relative one. Both deploy bases are rooted at a single '/'.
+        if (redirect && redirect.charAt(0) === '/' && redirect.charAt(1) !== '/') {
           window.history.replaceState(null, '', redirect + window.location.hash);
         }
       })();

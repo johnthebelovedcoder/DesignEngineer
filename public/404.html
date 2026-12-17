@@ -7,10 +7,14 @@
       // GitHub Pages has no SPA rewrite rule. Encode the requested path as a
       // query param and hand it back to index.html, which restores the URL.
       (function () {
-        var base = '/DesignEngineer/';
+        // On GitHub Pages the site lives under /DesignEngineer/; on a host that
+        // serves it from the root this file is never reached, because a real
+        // rewrite handles routing there. Derive the base rather than assume it.
+        var path = window.location.pathname;
+        var base = path.indexOf('/DesignEngineer/') === 0 ? '/DesignEngineer/' : '/';
         // Hand the full requested path (base included) to index.html, which
         // restores it before React Router mounts.
-        var full = window.location.pathname + window.location.search;
+        var full = path + window.location.search;
         window.location.replace(
           base + '?p=' + encodeURIComponent(full) + window.location.hash
         );
