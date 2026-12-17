@@ -13,7 +13,7 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
-                    className="max-w-3xl"
+                    className="w-full"
                 >
                     <span className="inline-block text-accent font-semibold tracking-wider uppercase text-sm mb-6 italic">
                         {personalInfo.title}
@@ -21,7 +21,7 @@ const Hero = () => {
                     <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-[1.1] uppercase italic dark:text-white">
                         {personalInfo.name}
                     </h1>
-                    <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-10 leading-relaxed italic">
+                    <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-10 leading-relaxed italic max-w-3xl">
                         I design user experiences and ship them to production across web and mobile.
                         <span className="text-black dark:text-white font-medium not-italic block mt-2">5+ years blending product design, design systems, and frontend engineering.</span>
                     </p>
